@@ -43,19 +43,19 @@ static void print_banner(void)
 static void display_stats(const struct telemetry_stats *s)
 {
 	printf(COLOR_YELLOW "---------------- CURRENT DRIVER STATISTICS ----------------\n" COLOR_RESET);
-	printf("  • Total Bytes Written : %u bytes\n", s->bytes_written);
-	printf("  • Total Bytes Read    : %u bytes\n", s->bytes_read);
-	printf("  • FIFO Utilization    : %u / %u bytes (%.1f%%)\n",
+	printf("  - Total Bytes Written : %u bytes\n", s->bytes_written);
+	printf("  - Total Bytes Read    : %u bytes\n", s->bytes_read);
+	printf("  - FIFO Utilization    : %u / %u bytes (%.1f%%)\n",
 	       s->fifo_used, s->fifo_total,
 	       (float)s->fifo_used * 100.0f / (float)s->fifo_total);
-	printf("  • Dropped Bytes       : %u bytes\n", s->dropped_bytes);
-	printf("  • Acquisition Mode    : %s\n",
+	printf("  - Dropped Bytes       : %u bytes\n", s->dropped_bytes);
+	printf("  - Acquisition Mode    : %s\n",
 	       s->mode == TELEMETRY_MODE_NORMAL ? "NORMAL (0)" :
 	       s->mode == TELEMETRY_MODE_BURST  ? "BURST (1)" : "DIAGNOSTIC (2)");
 	printf(COLOR_YELLOW "-----------------------------------------------------------\n\n" COLOR_RESET);
 }
 
-int main(int argc, char *argv[])
+int main(void)
 {
 	int fd;
 	int ret;
